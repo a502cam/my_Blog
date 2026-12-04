@@ -3,25 +3,27 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>المساحات التي تصنع متسعاً للأفكار | مدونتي</title>
+  <title>قراءة المقال | مدونتي</title>
   <link rel="preconnect" href="https://googleapis.com">
   <link rel="preconnect" href="https://gstatic.com" crossorigin>
   <link href="https://googleapis.com" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <!-- مكتبة خفيفة لتحويل نص المقال إلى HTML منسق -->
+  <script src="https://jsdelivr.net"></script>
   <style>
     .article-container { max-width: 720px; margin: 0 auto; padding: 48px 20px 80px; }
     .back-link { display: inline-flex; align-items: center; gap: 6px; color: var(--text-secondary); text-decoration: none; font-size: 0.9rem; margin-bottom: 32px; }
     .back-link:hover { color: #ffffff; }
     .article-header { margin-bottom: 36px; padding-bottom: 28px; border-bottom: 1px solid var(--border-color); }
     .article-meta { display: flex; align-items: center; gap: 12px; font-size: 0.85rem; color: var(--text-muted); margin-bottom: 14px; }
-    .article-tag { background: var(--bg-surface); border: 1px solid var(--border-color); color: var(--text-secondary); padding: 2px 10px; border-radius: 6px; font-size: 0.8rem; }
     .article-header h1 { font-size: 2.1rem; font-weight: 700; line-height: 1.35; color: #ffffff; margin-bottom: 14px; }
     .article-lead { font-size: 1.1rem; color: var(--text-secondary); line-height: 1.7; }
     .article-body { font-size: 1.05rem; color: #d4d4d8; line-height: 1.9; }
     .article-body p { margin-bottom: 22px; }
-    .article-body h2 { font-size: 1.4rem; color: #ffffff; margin: 36px 0 16px; font-weight: 600; }
-    .article-body ul { background: var(--bg-surface); border: 1px solid var(--border-color); border-radius: 12px; padding: 20px 36px 20px 20px; margin-bottom: 24px; }
+    .article-body h2, .article-body h3 { color: #ffffff; margin: 32px 0 14px; font-weight: 600; }
+    .article-body ul, .article-body ol { background: var(--bg-surface); border: 1px solid var(--border-color); border-radius: 12px; padding: 20px 36px 20px 20px; margin-bottom: 24px; }
     .article-body li { margin-bottom: 8px; color: var(--text-secondary); }
+    .article-body img { max-width: 100%; border-radius: 10px; margin: 20px 0; border: 1px solid var(--border-color); }
     .article-body blockquote { border-right: 3px solid var(--accent-green); background: var(--bg-surface); padding: 16px 20px; border-radius: 0 8px 8px 0; margin: 28px 0; color: var(--text-primary); }
   </style>
 </head>
@@ -45,25 +47,12 @@
     <a href="index.html" class="back-link">→ العودة إلى جميع المقالات</a>
     <header class="article-header">
       <div class="article-meta">
-        <span class="article-tag">تصميم</span>
-        <time>4 ديسمبر 2026</time>
-        <span>•</span>
-        <span>3 دقائق للقراءة</span>
+        <time id="post-date"></time>
       </div>
-      <h1>المساحات التي تصنع متسعاً للأفكار</h1>
-      <p class="article-lead">نظرة قريبة على الأماكن الهادئة التي يبدأ منها العمل الجيد، وكيف تؤثر بساطة بيئتنا المحيطة على صفاء الذهن.</p>
+      <h1 id="post-title">جاري تحميل المقال...</h1>
+      <p id="post-desc" class="article-lead"></p>
     </header>
-    <div class="article-body">
-      <p>المساحات التي نعمل ونكتب فيها تشكّل طريقة تفكيرنا دون أن نشعر. قليل من الإضاءة الطبيعية، وزاوية هادئة بعيدة عن ضجيج الإشعارات، كفيلة بأن تمنح العقل مساحة للتنفس والإبداع.</p>
-      <h2>البساطة كأداة للتركيز</h2>
-      <p>بدأنا بسؤال بسيط: ما الذي يجعل هذه الغرفة أو هذه الصفحة الرقمية مكاناً أفضل لقضاء الوقت؟ الإجابة لم تكن في إضافة المزيد من العناصر، بل في إزالة كل ما لا يخدم الفكرة الأساسية.</p>
-      <ul>
-        <li>اجعل مكتبك بسيطاً وخالياً من الأوراق المتراكمة.</li>
-        <li>احتفظ بدفتر صغير لتدوين الأفكار العابرة بعيداً عن الشاشات.</li>
-        <li>اختر أدوات رقمية سريعة وهادئة لا تشتت انتباهك.</li>
-      </ul>
-      <blockquote>"أفضل التغييرات هي تلك الصغيرة بما يكفي لتجربتها لمدة أسبوع، والعميقة بما يكفي لتبقى معك طويلاً."</blockquote>
-    </div>
+    <div id="post-body" class="article-body"></div>
   </article>
 
   <footer class="footer">
@@ -75,5 +64,44 @@
       </div>
     </div>
   </footer>
+
+  <script>
+    const REPO = 'a502cam/my_Blog';
+    const BRANCH = 'master';
+
+    async function loadSinglePost() {
+      const params = new URLSearchParams(window.location.search);
+      const fileName = params.get('file');
+      if (!fileName) return;
+
+      try {
+        const res = await fetch(`https://githubusercontent.com{REPO}/${BRANCH}/posts/${fileName}`);
+        const text = await res.text();
+        
+        const match = text.match(/^---\s*([\s\S]*?)\s*---\s*([\s\S]*)$/);
+        if (match) {
+          const meta = {};
+          match[1].split('\n').forEach(line => {
+            const idx = line.indexOf(':');
+            if (idx > -1) {
+              meta[line.slice(0, idx).trim()] = line.slice(idx + 1).trim().replace(/^["']|["']$/g, '');
+            }
+          });
+          document.title = `${meta.title || 'مقال'} | مدونتي`;
+          document.getElementById('post-title').textContent = meta.title || '';
+          document.getElementById('post-date').textContent = meta.date || '';
+          document.getElementById('post-desc').textContent = meta.description || '';
+          
+          // إصلاح مسار الصور لتعمل من مستودع GitHub مباشرة
+          let bodyContent = match[2].replace(/\(\/images\//g, `(https://githubusercontent.com{REPO}/${BRANCH}/images/`);
+          document.getElementById('post-body').innerHTML = marked.parse(bodyContent);
+        }
+      } catch (e) {
+        document.getElementById('post-title').textContent = 'تعذر تحميل المقال';
+      }
+    }
+
+    loadSinglePost();
+  </script>
 </body>
 </html>
