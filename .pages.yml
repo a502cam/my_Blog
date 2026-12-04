@@ -33,3 +33,10 @@ content:
       - name: body
         label: المحتوى الكامل
         type: rich-text
+      - name: نشر المقالات الجديدة في المدونة
+        run: |
+          git config --local user.email "action@github.com"
+          git config --local user.name "RSS News Bot"
+          git add posts/ posts.json
+          git diff --quiet && git diff --staged --quiet || (git commit -m "تحديث تلقائي: جلب أخبار جديدة" && git push)
+          
