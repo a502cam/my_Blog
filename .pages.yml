@@ -4,20 +4,32 @@ media:
 
 content:
   - name: posts
-    label: المقالات
+    label: المقالات والأخبار
     type: collection
     path: posts
     fields:
       - name: title
-        label: عنوان المقال
+        label: عنوان الخبر أو المقال
         type: string
         required: true
+      - name: category
+        label: القسم
+        type: select
+        options:
+          values:
+            - محليات
+            - عالمية
+            - يومية
+            - المستقبل
+      - name: source
+        label: المصدر
+        type: string
       - name: date
         label: التاريخ
         type: date
       - name: description
-        label: وصف قصير
+        label: ملخص قصير
         type: string
       - name: body
-        label: محتوى المقال
+        label: المحتوى الكامل
         type: rich-text
