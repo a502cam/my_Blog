@@ -1,0 +1,33 @@
+name: جلب الأخبار التلقائي (RSS)
+
+on:
+  schedule:
+    # يعمل تلقائياً كل 3 ساعات
+    - cron: '0 */3 * * *'
+  # يتيح لك تشغيله يدوياً بضغطة زر في أي وقت
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  fetch-news:
+    runs-on: ubuntu-latest
+    steps:
+      - name: سحب ملفات المستودع
+        uses: actions/checkout@v4
+
+      - name: تجهيز بيئة التشغيل
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: جلب الأخبار وحفظها
+        run: node scripts/fetch-news.js
+
+      - name: نشر المقالات الجديدة في المدونة
+        run: |
+          git config --local user.email "action@github.com"
+          git config --local user.name "RSS News Bot"
+          git add posts/
+          git diff --quiet && git diff --staged --quiet || (git commit -m "تحديث تلقائي: جلب أخبار جديدة" && git push)
