@@ -1,42 +1,31 @@
-media:
-  input: images
-  output: /images
+name: جلب الأخبار التلقائي (RSS)
 
-content:
-  - name: posts
-    label: المقالات والأخبار
-    type: collection
-    path: posts
-    fields:
-      - name: title
-        label: عنوان الخبر أو المقال
-        type: string
-        required: true
-      - name: category
-        label: القسم
-        type: select
-        options:
-          values:
-            - محليات
-            - عالمية
-            - يومية
-            - المستقبل
-      - name: source
-        label: المصدر
-        type: string
-      - name: date
-        label: التاريخ
-        type: date
-      - name: description
-        label: ملخص قصير
-        type: string
-      - name: body
-        label: المحتوى الكامل
-        type: rich-text
+on:
+  schedule:
+    - cron: '0 */3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  fetch-news:
+    runs-on: ubuntu-latest
+    steps:
+      - name: سحب ملفات المستودع
+        uses: actions/checkout@v4
+
+      - name: تجهيز بيئة التشغيل
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: جلب الأخبار وحفظها
+        run: node scripts/fetch-news.js
+
       - name: نشر المقالات الجديدة في المدونة
         run: |
           git config --local user.email "action@github.com"
           git config --local user.name "RSS News Bot"
           git add posts/ posts.json
           git diff --quiet && git diff --staged --quiet || (git commit -m "تحديث تلقائي: جلب أخبار جديدة" && git push)
-          
