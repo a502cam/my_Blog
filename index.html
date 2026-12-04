@@ -201,3 +201,53 @@
 
 </body>
 </html>
+  <script>
+    let allPosts = [];
+
+    function renderPosts(postsList) {
+      const container = document.getElementById('posts-container');
+      if (!postsList || postsList.length === 0) {
+        container.innerHTML = '<p style="text-align:center; color:var(--text-muted); grid-column:1/-1;">لا توجد أخبار في هذا القسم حالياً.</p>';
+        return;
+      }
+      container.innerHTML = '';
+      postsList.forEach(post => {
+        const card = document.createElement('a');
+        card.href = `post.html?file=${encodeURIComponent(post.fileName)}`;
+        card.className = 'post-card';
+        card.innerHTML = `
+          <div class="card-badges">
+            <span class="cat-pill">${post.category || 'يومية'}</span>
+            <span class="source-tag">${post.source || post.date}</span>
+          </div>
+          <h3>${post.title}</h3>
+          <p>${post.description}</p>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function filterPosts(category, btn) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      if (category === 'الكل') {
+        renderPosts(allPosts);
+      } else {
+        renderPosts(allPosts.filter(p => p.category === category));
+      }
+    }
+
+    async function loadPosts() {
+      const container = document.getElementById('posts-container');
+      try {
+        const res = await fetch('posts.json?t=' + Date.now());
+        if (!res.ok) throw new Error('لم يتم العثور على الفهرس');
+        allPosts = await res.json();
+        renderPosts(allPosts);
+      } catch (e) {
+        container.innerHTML = '<p style="text-align:center; color:var(--text-muted); grid-column:1/-1;">جاري تجهيز الأخبار، يرجى تحديث الصفحة بعد قليل...</p>';
+      }
+    }
+
+    loadPosts();
+  </script>
