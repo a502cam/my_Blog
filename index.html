@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>مدونتي الخاصة</title>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- الشريط العلوي -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#" class="brand">
+        <span class="brand-icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <rect x="3" y="3" width="18" height="18" rx="4"/>
+            <path d="M9 3v18"/>
+          </svg>
+        </span>
+        <span>مدونتي</span>
+      </a>
+
+      <div class="nav-right">
+        <a href="#articles" class="btn-white-sm">تصفح المدونة</a>
+        <button class="menu-btn" aria-label="القائمة">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="4" y1="7" x2="20" y2="7"/>
+            <line x1="4" y1="12" x2="20" y2="12"/>
+            <line x1="4" y1="17" x2="20" y2="17"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- القسم الرئيسي -->
+  <main class="container">
+    <section class="hero">
+      <h1>مستودعك هو مساحتك الخاصة للكتابة.</h1>
+      <p class="hero-desc">
+        مدونة شخصية هادئة بتصميم داكن مريح للعين. بلا قواعد بيانات معقدة، بلا إعلانات، وكل فكرة تُحفظ بأمان وسلاسة.
+      </p>
+
+      <div class="hero-actions">
+        <a href="#articles" class="btn-white">
+          <span>ابدأ القراءة الآن</span>
+          <span>←</span>
+        </a>
+        <a href="#about" class="btn-dark-outline">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="9" y="9" width="13" height="13" rx="2"/>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+          </svg>
+          <span>نبذة عن المدونة</span>
+        </a>
+      </div>
+
+      <!-- نافذة المحرر الداكنة -->
+      <div class="editor-mockup">
+        <div class="mockup-sidebar">
+          <div class="mockup-brand">
+            <span class="avatar-dot"></span>
+            <span>مدونتي</span>
+            <span class="branch">main</span>
+          </div>
+          <div class="mockup-menu">
+            <div class="menu-label">المحتوى</div>
+            <div class="menu-item active">المقالات</div>
+            <div class="menu-item">عني</div>
+            <div class="menu-item">الأرشيف</div>
+            <div class="menu-label">الوسائط</div>
+            <div class="menu-item">الصور</div>
+          </div>
+        </div>
+
+        <div class="mockup-content">
+          <div class="mockup-header">
+            <span>المقالات / <strong>المساحات التي تصنع متسعاً للأفكار</strong></span>
+            <span class="save-badge">منشور</span>
+          </div>
+
+          <div class="mockup-body">
+            <div class="field-group">
+              <label>العنوان <span class="req">أساسي</span></label>
+              <div class="field-box">المساحات التي تصنع متسعاً للأفكار</div>
+            </div>
+
+            <div class="field-group">
+              <label>الوصف</label>
+              <div class="field-box muted">نظرة قريبة على الأماكن الهادئة التي يبدأ منها العمل الجيد والإبداع.</div>
+            </div>
+
+            <div class="field-group">
+              <label>المحتوى</label>
+              <div class="editor-text">
+                <p>المساحات التي نعمل ونكتب فيها تشكّل طريقة تفكيرنا. قليل من الإضاءة الهادئة، وزاوية بعيدة عن الضجيج، كفيلة بصنع الفارق.</p>
+                <ul>
+                  <li>اجعل مكتبك بسيطاً وخالياً من المشتتات.</li>
+                  <li>احتفظ بدفتر صغير لتدوين الأفكار العابرة.</li>
+                  <li>امنح نفسك وقتاً للابتعاد عن الشاشة والتأمل.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- قائمة المقالات -->
+    <section id="articles" class="posts-section">
+      <div class="section-title">أحدث التدوينات</div>
+      <div class="posts-grid">
+        <a href="post.html" class="post-card">
+          <div class="post-date">4 ديسمبر 2026</div>
+          <h3>المساحات التي تصنع متسعاً للأفكار</h3>
+          <p>كيف تؤثر بساطة بيئة العمل والهدوء البصري على صفاء الذهن وجودة الكتابة.</p>
+        </a>
+
+        <a href="post.html" class="post-card">
+          <div class="post-date">28 نوفمبر 2026</div>
+          <h3>فن الصباح البطيء</h3>
+          <p>تأملات حول بداية اليوم دون استعجال، وأهمية تخصيص وقت للقراءة الصباحية.</p>
+        </a>
+
+        <a href="post.html" class="post-card">
+          <div class="post-date">15 نوفمبر 2026</div>
+          <h3>لماذا اخترت التصميم الداكن البسيط؟</h3>
+          <p>تجربتي في بناء مدونة خفيفة ومريحة للقراءة الليلية على استضافة GitHub.</p>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer id="about" class="footer">
+    <div class="container footer-inner">
+      <span>© 2026 مدونتي الخاصة</span>
+      <div class="footer-links">
+        <a href="https://github.com" target="_blank">GitHub</a>
+        <a href="mailto:hello@example.com">تواصل معي</a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
