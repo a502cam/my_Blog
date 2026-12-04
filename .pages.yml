@@ -1,0 +1,23 @@
+media:
+  input: images
+  output: /images
+
+content:
+  - name: posts
+    label: المقالات
+    type: collection
+    path: posts
+    fields:
+      - name: title
+        label: عنوان المقال
+        type: string
+        required: true
+      - name: date
+        label: التاريخ
+        type: date
+      - name: description
+        label: وصف قصير
+        type: string
+      - name: body
+        label: محتوى المقال
+        type: rich-text
