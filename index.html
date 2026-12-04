@@ -9,7 +9,6 @@
   <link href="https://googleapis.com" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <style>
-    /* أزرار الأقسام (Tabs) */
     .tabs-bar {
       display: flex;
       justify-content: center;
@@ -88,7 +87,6 @@
       </p>
     </section>
 
-    <!-- أزرار أقسام الأخبار -->
     <section id="articles" class="posts-section" style="border-top: none; padding-top: 10px;">
       <div class="tabs-bar">
         <button class="tab-btn active" onclick="filterPosts('الكل', this)">الكل</button>
@@ -114,93 +112,6 @@
     </div>
   </footer>
 
-  <script>
-    const REPO = 'a502cam/my_Blog';
-    const BRANCH = 'master';
-    let allPosts = [];
-
-    function parseFrontmatter(text) {
-      const match = text.match(/^---\s*([\s\S]*?)\s*---/);
-      const meta = {};
-      if (match) {
-        match[1].split('\n').forEach(line => {
-          const idx = line.indexOf(':');
-          if (idx > -1) {
-            const key = line.slice(0, idx).trim();
-            const val = line.slice(idx + 1).trim().replace(/^["']|["']$/g, '');
-            meta[key] = val;
-          }
-        });
-      }
-      return meta;
-    }
-
-    function renderPosts(postsList) {
-      const container = document.getElementById('posts-container');
-      if (postsList.length === 0) {
-        container.innerHTML = '<p style="text-align:center; color:var(--text-muted); grid-column:1/-1;">لا توجد أخبار في هذا القسم حالياً.</p>';
-        return;
-      }
-      container.innerHTML = '';
-      postsList.forEach(post => {
-        const card = document.createElement('a');
-        card.href = `post.html?file=${encodeURIComponent(post.fileName)}`;
-        card.className = 'post-card';
-        card.innerHTML = `
-          <div class="card-badges">
-            <span class="cat-pill">${post.category || 'عام'}</span>
-            <span class="source-tag">${post.source || post.date}</span>
-          </div>
-          <h3>${post.title}</h3>
-          <p>${post.description}</p>
-        `;
-        container.appendChild(card);
-      });
-    }
-
-    function filterPosts(category, btn) {
-      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      if (category === 'الكل') {
-        renderPosts(allPosts);
-      } else {
-        renderPosts(allPosts.filter(p => p.category === category));
-      }
-    }
-
-    async function loadPosts() {
-      const container = document.getElementById('posts-container');
-      try {
-        const res = await fetch(`https://github.com{REPO}/contents/posts?ref=${BRANCH}`);
-        const files = await res.json();
-        const mdFiles = files.filter(f => f.name.endsWith('.md')).reverse().slice(0, 24);
-
-        const loaded = [];
-        for (const file of mdFiles) {
-          const rawRes = await fetch(file.download_url);
-          const rawText = await rawRes.text();
-          const meta = parseFrontmatter(rawText);
-          loaded.push({
-            fileName: file.name,
-            title: meta.title || file.name.replace('.md', ''),
-            date: meta.date || '',
-            category: meta.category || 'يومية',
-            source: meta.source || '',
-            description: meta.description || ''
-          });
-        }
-        allPosts = loaded;
-        renderPosts(allPosts);
-      } catch (e) {
-        container.innerHTML = '<p style="text-align:center; color:var(--text-muted); grid-column:1/-1;">حدث خطأ أثناء تحميل الأخبار.</p>';
-      }
-    }
-
-    loadPosts();
-  </script>
-
-</body>
-</html>
   <script>
     let allPosts = [];
 
@@ -251,3 +162,6 @@
 
     loadPosts();
   </script>
+
+</body>
+</html>
